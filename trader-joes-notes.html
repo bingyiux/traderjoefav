@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trader Joe’s, according to me</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+:root {
+  --bg: #F2F5EE;
+  --surface: #FFFFFF;
+  --ink: #1C2220;
+  --muted: #5B655F;
+  --line: #D6DDD1;
+  --accent: #B3202B;
+  --btn: #B3202B;
+  --btn-ink: #FFFFFF;
+  --yum: #1E6B45;
+  --yum-ink: #FFFFFF;
+  --okay: #F2CF45;
+  --okay-ink: #2A2300;
+  --skip: #B3202B;
+  --skip-ink: #FFFFFF;
+  color-scheme: light;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141916;
+    --surface: #1C231F;
+    --ink: #E9EFE7;
+    --muted: #9BA69F;
+    --line: #2D372F;
+    --accent: #F26B74;
+    --btn: #C8303B;
+    --btn-ink: #FFFFFF;
+    --yum: #267A52;
+    --yum-ink: #FFFFFF;
+    --okay: #F2CF45;
+    --okay-ink: #2A2300;
+    --skip: #C8303B;
+    --skip-ink: #FFFFFF;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141916;
+  --surface: #1C231F;
+  --ink: #E9EFE7;
+  --muted: #9BA69F;
+  --line: #2D372F;
+  --accent: #F26B74;
+  --btn: #C8303B;
+  --btn-ink: #FFFFFF;
+  --yum: #267A52;
+  --yum-ink: #FFFFFF;
+  --okay: #F2CF45;
+  --okay-ink: #2A2300;
+  --skip: #C8303B;
+  --skip-ink: #FFFFFF;
+  color-scheme: dark;
+}
+
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Figtree", system-ui, -apple-system, "Segoe UI", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+main { max-width: 760px; margin: 0 auto; padding: 40px 20px 72px; }
+
+h1 {
+  font-family: "Young Serif", Georgia, "Songti SC", serif;
+  font-weight: 400;
+  font-size: clamp(2.2rem, 8vw, 3.8rem);
+  line-height: 1.04;
+  letter-spacing: -0.01em;
+  color: var(--accent);
+  margin: 0 0 12px;
+}
+.lede { margin: 0; color: var(--muted); font-size: 1.08rem; max-width: 46ch; }
+
+.controls { margin-top: 30px; display: grid; gap: 14px; }
+input[type="search"], input[type="text"], textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+textarea { resize: vertical; min-height: 110px; line-height: 1.55; }
+input::placeholder, textarea::placeholder { color: var(--muted); opacity: 0.85; }
+
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+.group { display: flex; flex-wrap: wrap; gap: 8px; }
+.seg, .chip {
+  cursor: pointer;
+  border: 1.5px solid var(--line);
+  background: transparent;
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-weight: 600;
+}
+.seg .n, .chip .n { font-weight: 500; opacity: 0.7; margin-left: 4px; }
+.seg[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.chip { padding: 6px 12px; font-size: 0.9rem; font-weight: 500; }
+.chip[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); font-weight: 700; background: var(--surface); }
+.chip.zero { opacity: 0.5; }
+
+.toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 26px 0 10px; min-height: 44px; }
+.count { color: var(--muted); font-size: 0.95rem; }
+.primary {
+  cursor: pointer;
+  background: var(--btn);
+  color: var(--btn-ink);
+  border: 0;
+  border-radius: 10px;
+  padding: 11px 18px;
+  font-weight: 700;
+}
+.primary:disabled { opacity: 0.6; cursor: default; }
+.btn {
+  cursor: pointer;
+  background: transparent;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  padding: 8px 14px;
+  font-weight: 600;
+}
+.btn.danger { color: var(--accent); border-color: var(--accent); }
+
+#formWrap {
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  padding: 20px;
+  margin: 0 0 22px;
+}
+#formWrap h2 { font-family: "Young Serif", Georgia, serif; font-weight: 400; font-size: 1.5rem; margin: 0 0 16px; }
+form { display: grid; gap: 16px; }
+label.field { display: grid; gap: 6px; font-weight: 600; font-size: 0.95rem; }
+fieldset { border: 0; margin: 0; padding: 0; }
+legend { font-weight: 600; font-size: 0.95rem; padding: 0; margin-bottom: 8px; }
+.verdict { display: flex; flex-wrap: wrap; gap: 10px; }
+.pick { position: relative; }
+.pick input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.pick .seal { transform: none; opacity: 0.7; padding: 8px 18px; }
+.pick input:checked + .seal { opacity: 1; outline: 3px solid var(--ink); outline-offset: 2px; }
+.pick input:focus-visible + .seal { outline: 3px solid var(--ink); outline-offset: 4px; }
+.form-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+#list { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+.item { border-bottom: 1px solid var(--line); }
+.row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 4px;
+  background: none;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+}
+.row:hover { background: var(--surface); }
+.title { display: grid; gap: 2px; min-width: 0; }
+.name { font-weight: 600; font-size: 1.05rem; line-height: 1.3; overflow-wrap: anywhere; }
+.cat { font-size: 0.875rem; color: var(--muted); }
+.chev { display: inline-flex; color: var(--muted); transition: transform 0.15s ease; }
+.row[aria-expanded="true"] .chev { transform: rotate(180deg); }
+
+.seal {
+  display: inline-block;
+  min-width: 58px;
+  text-align: center;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  line-height: 1.2;
+  transform: rotate(-3deg);
+  cursor: inherit;
+}
+.seal.yum { background: var(--yum); color: var(--yum-ink); }
+.seal.okay { background: var(--okay); color: var(--okay-ink); }
+.seal.skip { background: var(--skip); color: var(--skip-ink); }
+
+.detail { padding: 0 4px 22px 76px; }
+.detail[hidden] { display: none; }
+.notes { margin: 0 0 12px; white-space: pre-wrap; line-height: 1.65; max-width: 62ch; overflow-wrap: anywhere; }
+.notes.empty { color: var(--muted); }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; color: var(--muted); font-size: 0.875rem; margin-bottom: 14px; }
+.tag { border: 1.5px solid var(--line); border-radius: 6px; padding: 1px 8px; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.empty-state { padding: 36px 4px; color: var(--muted); }
+.empty-state p { margin: 0 0 12px; }
+.note { color: var(--muted); font-size: 0.9rem; margin: 14px 0 0; }
+#status { min-height: 1.4em; color: var(--muted); font-size: 0.9rem; margin: 10px 0 0; }
+
+@media (max-width: 520px) {
+  main { padding-top: 28px; }
+  .detail { padding-left: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Trader Joe’s, according to me</h1>
+    <p class="lede">What’s worth buying, what’s not, and why.</p>
+  </header>
+
+  <section class="controls" aria-label="Filters">
+    <input type="search" id="q" placeholder="Search products or feedback" aria-label="Search products or feedback" autocomplete="off">
+    <div class="group" id="verdicts" role="group" aria-label="Filter by verdict"></div>
+    <div class="group" id="cats" role="group" aria-label="Filter by category"></div>
+  </section>
+
+  <div class="toolbar">
+    <span class="count" id="count"></span>
+    <button type="button" class="primary" id="addBtn" hidden>Add a product</button>
+  </div>
+
+  <section id="formWrap" hidden aria-labelledby="formTitle">
+    <h2 id="formTitle">Add a product</h2>
+    <form id="form">
+      <label class="field">Product
+        <input type="text" id="f-name" required maxlength="120" autocomplete="off">
+      </label>
+      <label class="field">Category
+        <input type="text" id="f-cat" list="catlist" maxlength="40" placeholder="Frozen, Snacks, Sweets…" autocomplete="off">
+        <datalist id="catlist"></datalist>
+      </label>
+      <fieldset>
+        <legend>Verdict</legend>
+        <div class="verdict">
+          <span class="pick"><input type="radio" name="verdict" id="v-yum" value="yum" required><label for="v-yum" class="seal yum">Yum</label></span>
+          <span class="pick"><input type="radio" name="verdict" id="v-okay" value="okay"><label for="v-okay" class="seal okay">Okay</label></span>
+          <span class="pick"><input type="radio" name="verdict" id="v-skip" value="skip"><label for="v-skip" class="seal skip">Skip</label></span>
+        </div>
+      </fieldset>
+      <label class="field">My feedback
+        <textarea id="f-notes" maxlength="2000" placeholder="How it tastes, how I eat it, whether I’d buy it again"></textarea>
+      </label>
+      <div class="form-actions">
+        <button type="submit" class="primary" id="saveBtn">Save product</button>
+        <button type="button" class="btn" id="cancelBtn">Cancel</button>
+      </div>
+    </form>
+  </section>
+
+  <ul id="list"></ul>
+  <div id="empty"></div>
+  <p id="status" role="status" aria-live="polite"></p>
+  <p class="note" id="modeNote" hidden>Notes are saved only in this browser.</p>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  var VERDICTS = [["yum", "Yum"], ["okay", "Okay"], ["skip", "Skip"]];
+  var DEFAULT_CATS = ["Frozen", "Snacks", "Pantry", "Sweets", "Drinks", "Dairy", "Bakery", "Produce", "Other"];
+
+  var state = {
+    items: [],
+    loaded: false,
+    canWrite: false,
+    slow: false,
+    error: "",
+    verdict: "all",
+    cat: "all",
+    q: "",
+    editing: null,
+    open: new Set(),
+    local: false
+  };
+  var store = null;
+  var statusTimer = null;
+
+  function $(id) { return document.getElementById(id); }
+
+  function h(tag, attrs) {
+    var n = document.createElement(tag);
+    if (attrs) {
+      Object.keys(attrs).forEach(function (k) {
+        var v = attrs[k];
+        if (v === false || v == null) return;
+        if (k === "class") n.className = v;
+        else if (k.indexOf("on") === 0) n.addEventListener(k.slice(2), v);
+        else n.setAttribute(k, v === true ? "" : v);
+      });
+    }
+    for (var i = 2; i < arguments.length; i++) {
+      var kids = [].concat(arguments[i]);
+      for (var j = 0; j < kids.length; j++) {
+        var kid = kids[j];
+        if (kid == null || kid === false) continue;
+        n.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
+      }
+    }
+    return n;
+  }
+
+  function chev() {
+    var s = document.createElement("span");
+    s.className = "chev";
+    s.innerHTML = '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    return s;
+  }
+
+  function seal(v) {
+    var label = "Yum";
+    VERDICTS.forEach(function (p) { if (p[0] === v) label = p[1]; });
+    return h("span", { class: "seal " + v }, label);
+  }
+
+  function fmtDate(ts) {
+    try { return new Date(ts).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }); }
+    catch (e) { return ""; }
+  }
+
+  function newId() { return "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+
+  function setStatus(msg) {
+    $("status").textContent = msg;
+    clearTimeout(statusTimer);
+    if (msg) statusTimer = setTimeout(function () { $("status").textContent = ""; }, 6000);
+  }
+
+  /* ---------- filtering ---------- */
+  function filters() { return { verdict: state.verdict, cat: state.cat, q: state.q.trim().toLowerCase() }; }
+  function matches(it, f) {
+    if (f.verdict !== "all" && it.verdict !== f.verdict) return false;
+    if (f.cat !== "all" && it.category !== f.cat) return false;
+    if (f.q) {
+      var t = ((it.name || "") + " " + (it.notes || "") + " " + (it.category || "")).toLowerCase();
+      if (t.indexOf(f.q) === -1) return false;
+    }
+    return true;
+  }
+  function byDate(a, b) { return (b.createdAt || 0) - (a.createdAt || 0); }
+
+  /* ---------- rendering ---------- */
+  function segBtn(key, label, count) {
+    return h("button", {
+      type: "button", class: "seg", "aria-pressed": String(state.verdict === key),
+      onclick: function () { state.verdict = key; render(); }
+    }, label, h("span", { class: "n" }, count));
+  }
+  function chip(key, label, count) {
+    return h("button", {
+      type: "button", class: "chip" + (count === 0 ? " zero" : ""), "aria-pressed": String(state.cat === key),
+      onclick: function () { state.cat = key; render(); }
+    }, label, h("span", { class: "n" }, count));
+  }
+
+  function renderControls() {
+    var base = filters();
+    var forVerdicts = state.items.filter(function (it) {
+      return matches(it, { verdict: "all", cat: base.cat, q: base.q });
+    });
+    $("verdicts").replaceChildren.apply($("verdicts"), [segBtn("all", "All", forVerdicts.length)].concat(
+      VERDICTS.map(function (p) {
+        return segBtn(p[0], p[1], forVerdicts.filter(function (i) { return i.verdict === p[0]; }).length);
+      })
+    ));
+
+    var forCats = state.items.filter(function (it) {
+      return matches(it, { verdict: base.verdict, cat: "all", q: base.q });
+    });
+    var counts = {};
+    forCats.forEach(function (i) { counts[i.category] = (counts[i.category] || 0) + 1; });
+    var allCats = Array.from(new Set(state.items.map(function (i) { return i.category; })))
+      .sort(function (a, b) { return a.localeCompare(b); });
+    $("cats").hidden = allCats.length === 0;
+    $("cats").replaceChildren.apply($("cats"), [chip("all", "All categories", forCats.length)].concat(
+      allCats.map(function (c) { return chip(c, c, counts[c] || 0); })
+    ));
+
+    var dl = $("catlist");
+    var opts = Array.from(new Set(DEFAULT_CATS.concat(allCats)));
+    dl.replaceChildren.apply(dl, opts.map(function (c) { return h("option", { value: c }); }));
+  }
+
+  function rowFor(it) {
+    var open = state.open.has(it.id);
+    var did = "d-" + it.id;
+    var btn, detail;
+
+    btn = h("button", {
+      type: "button", class: "row", "aria-expanded": String(open), "aria-controls": did,
+      onclick: function () {
+        var now = btn.getAttribute("aria-expanded") !== "true";
+        btn.setAttribute("aria-expanded", String(now));
+        detail.hidden = !now;
+        if (now) state.open.add(it.id); else state.open.delete(it.id);
+      }
+    }, seal(it.verdict), h("span", { class: "title" }, h("span", { class: "name" }, it.name), h("span", { class: "cat" }, it.category)), chev());
+
+    var actions = null;
+    if (state.canWrite) {
+      var armed = false, armTimer = null;
+      var del = h("button", { type: "button", class: "btn danger" }, "Delete");
+      del.addEventListener("click", function () {
+        if (!armed) {
+          armed = true;
+          del.textContent = "Confirm delete";
+          armTimer = setTimeout(function () { armed = false; del.textContent = "Delete"; }, 4000);
+          return;
+        }
+        clearTimeout(armTimer);
+        del.disabled = true;
+        store.remove(it.id).then(function (ok) {
+          if (!ok) { del.disabled = false; armed = false; del.textContent = "Delete"; setStatus("Couldn’t delete that product. Try again."); }
+          else { state.open.delete(it.id); }
+        });
+      });
+      actions = h("div", { class: "actions" },
+        h("button", { type: "button", class: "btn", onclick: function () { openForm(it); } }, "Edit"),
+        del);
+    }
+
+    detail = h("div", { class: "detail", id: did, hidden: !open },
+      h("p", { class: it.notes ? "notes" : "notes empty" }, it.notes || "No feedback written yet."),
+      h("div", { class: "meta" },
+        it.sample ? h("span", { class: "tag" }, "Sample entry") : null,
+        it.createdAt ? h("span", null, "Added " + fmtDate(it.createdAt)) : null),
+      actions);
+
+    return h("li", { class: "item" }, btn, detail);
+  }
+
+  function renderList() {
+    var shown = state.items.filter(function (it) { return matches(it, filters()); }).sort(byDate);
+    var ul = $("list");
+    ul.replaceChildren.apply(ul, shown.map(rowFor));
+    ul.hidden = shown.length === 0;
+
+    var empty = $("empty");
+    empty.replaceChildren();
+    if (!state.loaded) {
+      empty.append(h("div", { class: "empty-state" }, h("p", null, state.error ? "Couldn’t load your notes. Reload the page to try again." : (state.slow ? "Still trying to reach your notes." : "Loading your notes…"))));
+    } else if (state.items.length === 0) {
+      empty.append(h("div", { class: "empty-state" }, h("p", null, state.canWrite ? "No products yet. Add the first one." : "No products to show yet.")));
+    } else if (shown.length === 0) {
+      empty.append(h("div", { class: "empty-state" },
+        h("p", null, "No products match these filters."),
+        h("button", { type: "button", class: "btn", onclick: function () {
+          state.verdict = "all"; state.cat = "all"; state.q = ""; $("q").value = ""; render();
+        } }, "Clear filters")));
+    }
+
+    $("count").textContent = state.loaded && state.items.length
+      ? "Showing " + shown.length + " of " + state.items.length + (state.items.length === 1 ? " product" : " products")
+      : "";
+  }
+
+  function render() {
+    renderControls();
+    renderList();
+    $("addBtn").hidden = !(state.canWrite && state.loaded);
+    $("modeNote").hidden = !state.local;
+  }
+
+  /* ---------- form ---------- */
+  var form = $("form");
+  function openForm(item) {
+    state.editing = item ? item.id : null;
+    $("formTitle").textContent = item ? "Edit product" : "Add a product";
+    $("f-name").value = item ? item.name : "";
+    $("f-cat").value = item ? item.category : "";
+    $("f-notes").value = item ? (item.notes || "") : "";
+    form.querySelectorAll('input[name="verdict"]').forEach(function (r) {
+      r.checked = item ? r.value === item.verdict : false;
+    });
+    $("formWrap").hidden = false;
+    $("formWrap").scrollIntoView({ block: "nearest" });
+    $("f-name").focus();
+  }
+  function closeForm() {
+    $("formWrap").hidden = true;
+    state.editing = null;
+    form.reset();
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var name = $("f-name").value.trim();
+    var checked = form.querySelector('input[name="verdict"]:checked');
+    if (!name || !checked) return;
+    var prev = null;
+    if (state.editing) state.items.forEach(function (i) { if (i.id === state.editing) prev = i; });
+    var item = {
+      id: prev ? prev.id : newId(),
+      name: name,
+      category: $("f-cat").value.trim() || "Other",
+      verdict: checked.value,
+      notes: $("f-notes").value.trim(),
+      createdAt: prev ? (prev.createdAt || Date.now()) : Date.now()
+    };
+    var btn = $("saveBtn");
+    btn.disabled = true;
+    store.save(item).then(function (ok) {
+      btn.disabled = false;
+      if (!ok) { setStatus("Couldn’t save that product. Try again."); return; }
+      state.open.add(item.id);
+      closeForm();
+      setStatus("Saved.");
+    });
+  });
+  $("cancelBtn").addEventListener("click", closeForm);
+  $("addBtn").addEventListener("click", function () { openForm(null); });
+  $("q").addEventListener("input", function (e) { state.q = e.target.value; render(); });
+
+  /* ---------- storage ---------- */
+  function setItems(list) {
+    state.items = list;
+    if (state.cat !== "all" && !list.some(function (i) { return i.category === state.cat; })) state.cat = "all";
+    render();
+  }
+
+  function dbStore(db) {
+    var col = db.collection("products");
+    return {
+      start: function () {
+        var t = setTimeout(function () { state.slow = true; render(); }, 10000);
+        col.onSnapshot(function (snap) {
+          if (!snap.metadata.fromCache) { clearTimeout(t); state.slow = false; }
+          if (!snap.metadata.fromCache || snap.size > 0) state.loaded = true;
+          setItems(snap.docs.map(function (d) { return Object.assign({}, d.data(), { id: d.id }); }));
+        }, function (err) {
+          clearTimeout(t);
+          state.error = (err && err.code) || "error";
+          state.loaded = true;
+          render();
+        });
+      },
+      save: function (item) {
+        var data = Object.assign({}, item);
+        delete data.id;
+        return col.doc(item.id).set(data).then(function () { return true; }, function () { return false; });
+      },
+      remove: function (id) {
+        return col.doc(id).delete().then(function () { return true; }, function () { return false; });
+      }
+    };
+  }
+
+  function localStore() {
+    var KEY = "tj-notes-v1";
+    var items = [];
+    try { items = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { items = []; }
+    if (!Array.isArray(items)) items = [];
+    function persist() { try { localStorage.setItem(KEY, JSON.stringify(items)); } catch (e) {} }
+    return {
+      start: function () { state.loaded = true; setItems(items.slice()); },
+      save: function (item) {
+        var i = items.findIndex(function (x) { return x.id === item.id; });
+        if (i >= 0) items[i] = item; else items.push(item);
+        persist(); setItems(items.slice());
+        return Promise.resolve(true);
+      },
+      remove: function (id) {
+        items = items.filter(function (x) { return x.id !== id; });
+        persist(); setItems(items.slice());
+        return Promise.resolve(true);
+      }
+    };
+  }
+
+  async function init() {
+    render();
+    var c = window.claude, db = null, user = null;
+    if (c && typeof c.use === "function") {
+      try { db = await c.use("db"); } catch (e) { db = null; }
+      try { user = await c.use("user"); } catch (e) { user = null; }
+    }
+    if (db) {
+      var canEdit = false;
+      try { canEdit = user ? await user.canEdit() : false; } catch (e) { canEdit = false; }
+      state.canWrite = !!canEdit;
+      store = dbStore(db);
+    } else {
+      state.canWrite = true;
+      state.local = true;
+      store = localStore();
+    }
+    store.start();
+    render();
+  }
+  init();
+})();
+</script>
+</body>
+</html>
